@@ -1,0 +1,1 @@
+`corobo` is just a collection of plugins. `corobo` is based off `errbot`. So please go through the [errbot docs](http://errbot.io).
