@@ -1,0 +1,2 @@
+- [Writing a Plugin](https://github.com/coala/corobo/wiki/Writing-a-plugin)
+- [Testing Plugins](https://github.com/coala/corobo/wiki/Testing-plugins) 
