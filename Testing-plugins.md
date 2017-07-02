@@ -40,3 +40,12 @@ import Plugin
 def test_plug():
    assert Plugin.helper(...) == ...
 ```
+
+# Using TestBot class
+
+You can directly use `TestBot` backend:
+```py
+from errbot.backends.test import TestBot
+
+testbot = TestBot(extra_plugin_dir='plugins', extra_config={..whatever extra config, if any..}, loglevel=logging.ERROR)
+```
