@@ -49,3 +49,29 @@ from errbot.backends.test import TestBot
 
 testbot = TestBot(extra_plugin_dir='plugins', extra_config={..whatever extra config, if any..}, loglevel=logging.ERROR)
 ```
+
+# Loading the plugin manually to patch stuffs in the plugin class
+
+Several plugins can only be tested by mocking. One can monkey patch most of the stuff with python namespace. However, if you want to patch something in a plugin, it isn't as simple as:
+```py
+import plugin
+
+plugin.whatever.namespace.that.has.to.be.patched = monkey_patch
+```
+
+since the plugins are dynamically loaded by yapsy. Yes, errbot uses external plugin manager. And since yapsy loads plugins dynamically it isn't easy to patch plugins since you don't know the namespace.
+
+Here's a workaround:
+
+```py
+from errbot.backends.test import TestBot
+
+PluginClass.to.patch = monkey_patch
+
+testbot = TestBot(extra_plugin_dir='plugins')
+testbot.start()
+
+plugin = testbot.bot.plugin_manager.get_plugin_obj_by_name('PluginClass')
+plugin.stuff.to.monkey.patch = monkey_patch
+# patch it all away
+```
